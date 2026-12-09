@@ -1,0 +1,63 @@
+[workspace]
+name = "airt-base"
+version = "0.1.0"
+# The first channel is a folder that ships on every AirT. It provides the
+# SoapySDR driver for the radio. Everything else comes from conda-forge.
+channels = ["file:///opt/deepwave/conda-channels/airstack-conda", "conda-forge"]
+platforms = ["linux-aarch64"]
+
+[system-requirements]
+# The AirT (Jetson TX2, Ubuntu 18.04) has glibc 2.27. Declaring it stops the
+# solver from choosing packages built for a newer system. Check: ldd --version
+libc = { family = "glibc", version = "2.27" }
+
+[dependencies]
+python = "3.9.*"
+pip = "*"
+
+# numerical and plotting
+numpy = ">=1.21,<1.24" # upper limit comes from numba 0.56 in the gpu feature
+scipy = "~=1.9"
+matplotlib = ">=3.7"
+
+# the radio
+soapysdr = ">=0.8.1,<0.9"
+soapysdr-module-airt = "*"
+
+# the IDE; 6.0 is the newest Spyder series that supports Python 3.9
+spyder = "6.0.*"
+
+# C++ development
+cxx-compiler = "*"
+sysroot_linux-aarch64 = "2.17.*" # build against an old glibc so programs run on the AirT
+cmake = "*"
+make = "*"
+gdb = "*"
+pkg-config = "*"
+
+[pypi-dependencies]
+airt_base = { path = ".", editable = true, extras = ["dev"] }
+
+# GPU packages for the Jetson's CUDA 10.2. These are part of the default
+# environment; the "nogpu" environment leaves them out.
+[feature.gpu.dependencies]
+numba = "~=0.56.0"
+pytools = "==2022.1.12"
+cython = "<3"
+
+[feature.gpu.pypi-dependencies]
+pycuda = { url = "https://archive.deepwavedigital.com/pycuda/pycuda-2020.1-cp39-cp39-linux_aarch64.whl" }
+cupy-cuda102 = "*"
+
+[environments]
+# Both environments are solved together, so they share identical versions of
+# every package they have in common.
+default = { features = ["gpu"], solve-group = "main" }
+nogpu = { features = [], solve-group = "main" }
+
+[tasks]
+spyder = "spyder"
+check = "python scripts/check.py"
+example = "python examples/capture_iq.py"
+cpp-build = "cmake -S cpp -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo && cmake --build build"
+cpp-run = { cmd = "build/capture", depends-on = ["cpp-build"] }
