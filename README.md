@@ -43,13 +43,15 @@ The environment is managed by [pixi](https://pixi.sh) instead of conda. It insta
 | With conda | With pixi, from inside this folder |
 |---|---|
 | `conda activate myenv` | Nothing: new terminals are already activated. The prompt starts with `(airt-base`. |
-| `conda install scikit-learn` | `pixi add scikit-learn` |
-| `pip install some-package` | `pixi add --pypi some-package` |
+| `conda install scikit-learn` | `PIXI_FROZEN=false pixi add scikit-learn` |
+| `pip install some-package` | `PIXI_FROZEN=false pixi add --pypi some-package` |
 | `conda list` | `pixi list` |
-| `conda remove scikit-learn` | `pixi remove scikit-learn` |
+| `conda remove scikit-learn` | `PIXI_FROZEN=false pixi remove scikit-learn` |
 | `environment.yml` | `pixi.toml` (what you asked for) and `pixi.lock` (the exact versions installed) |
 
 Do not use `conda install` or `pip install` in this environment; pixi will not know about those packages and may remove them.
+
+Everyday use needs no network connection: terminals and Spyder use the packages already installed, at the exact versions recorded in `pixi.lock`. Adding or removing packages is the exception. It needs the network, and the `PIXI_FROZEN=false` prefix tells pixi it may change the installed versions for that one command.
 
 After adding a package, restart Spyder so it sees the change.
 
@@ -103,7 +105,7 @@ Run these from inside this folder.
 
 ## For maintainers
 
-- The environment only solves on an AirT, because the first channel in `pixi.toml` is a folder on the device (`/opt/deepwave/conda-channels/airstack-conda`). After changing `pixi.toml`, run `pixi install` on an AirT and commit the updated `pixi.lock`.
+- The environment only solves on an AirT, because the first channel in `pixi.toml` is a folder on the device (`/opt/deepwave/conda-channels/airstack-conda`). After changing `pixi.toml`, run `PIXI_FROZEN=false pixi install` on an AirT and commit the updated `pixi.lock`.
 - Python is fixed at 3.9 and several packages are held at old versions by the Jetson TX2's CUDA 10.2 (see the comments in `pixi.toml`). Spyder 6.0 is the newest series that supports Python 3.9.
 - `pixi.toml` declares glibc 2.27 and pins the compiler sysroot to 2.17 so that nothing is selected or built for a newer system than the AirT's Ubuntu 18.04.
 

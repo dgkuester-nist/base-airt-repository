@@ -21,6 +21,9 @@ pixi_activation_lines() {
     local repo="$1" env="$2"
     cat <<EOF
 export PATH="\$HOME/.pixi/bin:\$PATH"
+# use the installed, locked package versions without contacting the network;
+# to change packages, prefix the command: PIXI_FROZEN=false pixi add ...
+export PIXI_FROZEN=true
 if [ -d "$repo/.pixi/envs/$env" ] && [ "\$CONDA_PREFIX" != "$repo/.pixi/envs/$env" ]; then
     eval "\$(pixi shell-hook --as-is --manifest-path "$repo/pixi.toml" -e "$env" --change-ps1 true)"
     eval "\$(pixi completion --shell bash)"

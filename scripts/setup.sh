@@ -56,7 +56,7 @@ if [ -f pixi.lock ]; then
     "$PIXI" install --frozen -e "$ENV_NAME"
 else
     say "No pixi.lock yet: solving and installing the '$ENV_NAME' environment (this is slow)"
-    "$PIXI" install -e "$ENV_NAME"
+    PIXI_FROZEN=false "$PIXI" install -e "$ENV_NAME"
 fi
 # remembered for the desktop icon
 echo "$ENV_NAME" >"$REPO_DIR/.pixi/airt-base-env"
