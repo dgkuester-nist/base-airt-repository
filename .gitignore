@@ -1,0 +1,10 @@
+__pycache__
+*.egg-info
+.DS_Store
+.ruff_cache
+.spyproject
+build/
+
+# pixi environments are rebuilt from pixi.toml and pixi.lock; .pixi/config.toml is tracked
+.pixi/envs
+.pixi/cache

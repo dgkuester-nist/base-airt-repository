@@ -30,6 +30,10 @@ if [ ! -d "$DEEPWAVE_CHANNEL" ]; then
     fail "$DEEPWAVE_CHANNEL was not found. This setup has to be run on an AirT."
 fi
 
+if [ ! -f "$REPO_DIR/.pixi/config.toml" ]; then
+    fail ".pixi/config.toml is missing from this folder. It redirects downloads to a mirror the firewall allows; without it the install hangs. Run 'git pull' and try again."
+fi
+
 # 1. pixi, the tool that builds and manages the environment
 if [ -x "$PIXI" ]; then
     say "pixi is already installed ($("$PIXI" --version))"
