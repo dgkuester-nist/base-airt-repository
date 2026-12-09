@@ -1,6 +1,6 @@
 version: 7
 platforms:
-- name: linux-aarch64-glibc-2-27
+- name: airt
   subdir: linux-aarch64
   virtual-packages:
   - __glibc=2.27
@@ -15,7 +15,7 @@ environments:
     indexes:
     - https://pypi.org/simple
     packages:
-      linux-aarch64-glibc-2-27:
+      airt:
       - conda: /opt/deepwave/conda-channels/airstack-conda/linux-aarch64/libadi_control-0.5.7-0_ga026d83.tar.bz2
       - conda: /opt/deepwave/conda-channels/airstack-conda/linux-aarch64/soapysdr-module-airt-1.0.0-0_gf642726.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
@@ -409,7 +409,7 @@ environments:
     indexes:
     - https://pypi.org/simple
     packages:
-      linux-aarch64-glibc-2-27:
+      airt:
       - conda: /opt/deepwave/conda-channels/airstack-conda/linux-aarch64/libadi_control-0.5.7-0_ga026d83.tar.bz2
       - conda: /opt/deepwave/conda-channels/airstack-conda/linux-aarch64/soapysdr-module-airt-1.0.0-0_gf642726.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
