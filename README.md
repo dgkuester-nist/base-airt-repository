@@ -11,7 +11,7 @@ Do this once, on the AirT, with the network connected.
 
    ```sh
    cd ~
-   git clone <repository address> airt-base
+   git clone https://github.com/dgkuester-nist/base-airt-repository airt-base
    cd airt-base
    ```
 
