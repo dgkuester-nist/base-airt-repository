@@ -4,12 +4,9 @@ version = "0.1.0"
 # The first channel is a folder that ships on every AirT. It provides the
 # SoapySDR driver for the radio. Everything else comes from conda-forge.
 channels = ["file:///opt/deepwave/conda-channels/airstack-conda", "conda-forge"]
-platforms = ["linux-aarch64"]
-
-[system-requirements]
 # The AirT (Jetson TX2, Ubuntu 18.04) has glibc 2.27. Declaring it stops the
 # solver from choosing packages built for a newer system. Check: ldd --version
-libc = { family = "glibc", version = "2.27" }
+platforms = [{ name = "airt", subdir = "linux-aarch64", glibc = "2.27" }]
 
 [dependencies]
 python = "3.9.*"
