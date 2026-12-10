@@ -32,6 +32,11 @@ make = "*"
 gdb = "*"
 pkg-config = "*"
 
+[activation.env]
+MALLOC_MMAP_MAX_=0
+MALLOC_TRIM_THRESHOLD_=8000000000
+MALLOC_TOP_PAD_=268435456
+
 [pypi-dependencies]
 airt_base = { path = ".", editable = true, extras = ["dev"] }
 
